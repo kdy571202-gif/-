@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沐澄中醫診所｜五行人格測試</title>
+  <style>
+    :root {
+      --paper-bg: #f7f1e3;
+      --paper-card: rgba(255, 252, 245, 0.94);
+      --ink-brown: #5c3317;
+      --ink-body: #4a3a2d;
+      --ink-muted: #7c6857;
+      --gold-line: #d6b67d;
+      --gold-soft: #f3e4c3;
+      --teal-logo: #579b98;
+
+      --wood: #6f9c58;
+      --wood-bg: #e7f0de;
+      --fire: #d96b4d;
+      --fire-bg: #fae6de;
+      --earth: #d6a449;
+      --earth-bg: #f8eed6;
+      --metal: #9a9690;
+      --metal-bg: #ece9e4;
+      --water: #4b7ea8;
+      --water-bg: #e1eef7;
+
+      --radius: 20px;
+      --shadow: 0 14px 36px rgba(92, 51, 23, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif;
+      color: var(--ink-body);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(235, 198, 134, 0.35), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(111, 156, 88, 0.16), transparent 34%),
+        radial-gradient(circle at 14% 82%, rgba(111, 156, 88, 0.22), transparent 38%),
+        radial-gradient(circle at 86% 86%, rgba(75, 126, 168, 0.18), transparent 38%),
+        linear-gradient(180deg, #fbf7ee 0%, var(--paper-bg) 55%, #f2e8d5 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .cloud-decor {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .cloud-top-left { top: 28px; left: -12px; width: 150px; }
+    .cloud-top-right { top: 140px; right: -12px; width: 150px; transform: scaleX(-1); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .clinic-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .clinic-logo {
+      max-height: 82px;
+      max-width: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .logo-sub {
+      display: block;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border-radius: var(--radius);
+      border: 1.5px solid rgba(214, 182, 125, 0.75);
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+      backdrop-filter: blur(4px);
+    }
+
+    .intro { text-align: center; }
+    .brush-title {
+      margin: 0 0 12px;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--ink-brown);
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 0 rgba(214, 182, 125, 0.35);
+    }
+    .pill-banner {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      color: var(--ink-brown);
+      border-radius: 999px;
+      padding: 7px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .subtitle {
+      max-width: 540px;
+      margin: 0 auto 24px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    .wu-xing-ring {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 auto 26px;
+    }
+    .wx-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 14px rgba(92, 51, 23, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: "Noto Sans TC", sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--ink-brown); color: #fffaf0; }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-line { background: #2f7d5b; color: #ffffff; }
+    .btn-line:hover { opacity: 0.92; }
+    .btn-gold {
+      background: var(--gold-soft);
+      color: var(--ink-brown);
+      border-color: var(--gold-line);
+    }
+    .btn-gold:hover { background: #ebd7ae; }
+    .btn-outline {
+      background: #fffdf8;
+      color: var(--ink-brown);
+      border-color: var(--gold-line);
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+    .btn-outline:hover { background: #f8efe0; }
+
+    .progress-wrap { margin-bottom: 22px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 9px;
+      background: #eadec8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal-logo), var(--ink-brown));
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink-brown);
+      margin: 0 0 18px;
+    }
+    .options { display: grid; gap: 11px; }
+    .option-btn {
+      font-family: "Noto Sans TC", sans-serif;
+      text-align: left;
+      background: #fffdf8;
+      border: 1.5px solid #e2d2b5;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      color: var(--ink-body);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover {
+      border-color: var(--ink-brown);
+      background: #f9f0de;
+      transform: translateY(-1px);
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .result-head {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1.5px dashed var(--gold-line);
+      margin-bottom: 22px;
+    }
+    .result-type {
+      margin: 6px 0 6px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink-brown);
+    }
+    .result-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    .element-cards { display: grid; gap: 14px; margin-bottom: 22px; }
+    .el-card {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold-line);
+      background: #fffdf8;
+    }
+    .el-seal {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      margin: 0 auto;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+    .el-seal .char { font-size: 28px; line-height: 1.1; }
+    .el-seal .tag { font-size: 11px; font-family: "Noto Sans TC", sans-serif; opacity: 0.95; }
+
+    .el-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    .el-chip {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-brown);
+    }
+    .el-line {
+      font-size: 14px;
+      margin: 3px 0;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    .el-line strong { color: var(--ink-brown); }
+
+    .bars { display: grid; gap: 10px; margin: 18px 0 24px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 58px 1fr 46px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    .bar-track {
+      height: 11px;
+      background: #ece2cf;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .weak-box {
+      background: #f9f2e4;
+      border: 1px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 14px;
+    }
+
+    /* 分享圖卡預覽區 */
+    .share-card-box {
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: #fffdf8;
+      border: 1.5px solid var(--gold-line);
+      text-align: center;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    .share-card-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-brown);
+    }
+    .share-hint {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .share-preview-frame {
+      max-width: 310px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-line);
+      box-shadow: 0 10px 24px rgba(92, 51, 23, 0.12);
+      background: #f7f1e3;
+    }
+    .share-preview-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cta-panel {
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f8f0df 100%);
+      border: 1.5px solid var(--gold-line);
+      text-align: center;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    .cta-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-brown);
+    }
+    .cta-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .social-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .social-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-brown);
+    }
+
+    .disclaimer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 29, 16, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper-bg);
+      border: 2px solid var(--gold-line);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .ov-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 560px) {
+      .card { padding: 24px 16px; }
+      .brush-title, .result-type { font-size: 26px; }
+      .el-card { grid-template-columns: 1fr; text-align: center; }
+      .el-meta-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="cloud-decor cloud-top-left" viewBox="0 0 180 60" fill="none">
+    <path d="M0 20 H85 C102 20 108 36 92 40 C80 43 75 28 88 28 H145" stroke="#d6b67d" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <svg class="cloud-decor cloud-top-right" viewBox="0 0 180 60" fill="none">
+    <path d="M0 20 H85 C102 20 108 36 92 40 C80 43 75 28 88 28 H145" stroke="#d6b67d" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="container">
+    <header class="clinic-header">
+      <img
+        id="clinic-logo-img"
+        src="去背LOGO.png"
+        alt="沐澄中醫診所 MuCheng Chinese Medicine Clinic"
+        class="clinic-logo"
+        onload="handleLogoLoaded()"
+        onerror="handleLogoError()"
+      />
+      <div id="logo-fallback" class="logo-fallback hidden">
+        <span style="color:var(--teal-logo);font-size:20px;">✿</span>
+        <div>
+          沐澄中醫診所
+          <span class="logo-sub">MuCheng Chinese Medicine Clinic</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="card">
+      <section id="screen-start" class="intro">
+        <h1 class="brush-title">你是哪一種五行人格？</h1>
+        <div class="pill-banner">木・火・土・金・水｜從日常作息看懂你的體質傾向</div>
+        <p class="subtitle">
+          透過 10 個貼近生活的飲食、冷氣房、睡眠與身體情境，找出你的主五行與混合型特質。
+        </p>
+
+        <div class="wu-xing-ring">
+          <div class="wx-badge" style="background:var(--wood)">木</div>
+          <div class="wx-badge" style="background:var(--fire)">火</div>
+          <div class="wx-badge" style="background:var(--earth)">土</div>
+          <div class="wx-badge" style="background:var(--metal)">金</div>
+          <div class="wx-badge" style="background:var(--water)">水</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="startQuiz()">開始測驗</button>
+          <button class="btn btn-gold" onclick="openOverview()">查看五行人格總覽</button>
+        </div>
+      </section>
+
+      <section id="screen-quiz" class="hidden">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-text">第 1 / 10 題</span>
+            <span id="progress-pct">10%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <h2 id="question-title" class="question-title"></h2>
+        <div id="options" class="options"></div>
+
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">上一題</button>
+          <span>點選答案自動前往下一題</span>
+        </div>
+      </section>
+
+      <section id="screen-result" class="hidden">
+        <div class="result-head">
+          <div class="pill-banner" id="result-mode-badge" style="margin-bottom:8px;">混合型結果</div>
+          <h2 id="result-title" class="result-type"></h2>
+          <div id="result-sub" class="result-sub"></div>
+        </div>
+
+        <div id="element-cards" class="element-cards"></div>
+        <div id="result-bars" class="bars"></div>
+        <div id="weak-box" class="weak-box"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="restartQuiz()">重新測驗</button>
+          <button class="btn btn-gold" onclick="openOverview()">五行人格總覽</button>
+          <button class="btn btn-outline" onclick="copyResult()">複製結果</button>
+        </div>
+
+        <div class="share-card-box">
+          <h3>限動分享圖卡（9:16 截圖／下載友善）</h3>
+          <p class="share-hint">手機可直接「長按下方圖片儲存」或點選按鈕下載；若在官網內嵌視窗無法下載，請改用長按存圖。</p>
+          <div class="share-preview-frame">
+            <img id="share-preview-img" alt="五行人格分享圖卡預覽" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="downloadShareCard()">下載 PNG 圖卡</button>
+            <button class="btn btn-outline" onclick="shareCardNative()">分享／存至相簿</button>
+          </div>
+        </div>
+
+        <div class="cta-panel">
+          <h3 class="cta-title">想更深入了解自己的體質嗎？</h3>
+          <p class="cta-desc">測驗僅供日常參考，實際體質評估與調養建議歡迎由醫師親自說明。</p>
+          <div class="btn-row">
+            <a
+              class="btn btn-line"
+              href="https://tr.ee/BuLQ-EBibZ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              預約門診（LINE）
+            </a>
+          </div>
+          <div class="social-group">
+            <span class="social-label">更多衛教資訊：</span>
+            <a
+              class="btn btn-outline"
+              href="https://www.instagram.com/mucheng.cmc"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a
+              class="btn btn-outline"
+              href="https://www.facebook.com/people/MuCheng-Chinese-Medicine-Clinic/61584155694118/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook
+            </a>
+          </div>
+        </div>
+
+        <p class="disclaimer">僅為中醫文化衛教分享，實際體質請由醫師評估。</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="overview-modal" class="modal-backdrop" onclick="closeOverview(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2 class="brush-title" style="font-size:26px;text-align:center;margin-bottom:4px;">五行人格總覽</h2>
+      <div id="overview-grid" class="overview-grid"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="closeOverview()">關閉</button>
+      </div>
+      <p class="disclaimer">僅為中醫文化衛教分享，實際體質請由醫師評估。</p>
+    </div>
+  </div>
+
+  <script>
+    const elements = {
+      wood: {
+        char: "木",
+        label: "木型",
+        typeName: "肝鬱氣滯型",
+        color: "#6f9c58",
+        bg: "#e7f0de",
+        traits: "有主見・愛規劃・易急躁",
+        body: "肩頸緊繃・眼睛乾澀・壓力型失眠",
+        organ: "肝膽",
+        weakTip: "木偏低時較易缺乏推進動力，建議適度伸展與走入戶外綠意。"
+      },
+      fire: {
+        char: "火",
+        label: "火型",
+        typeName: "心火旺盛型",
+        color: "#d96b4d",
+        bg: "#fae6de",
+        traits: "熱情外向・反應快・易心浮",
+        body: "心悸・口乾・多夢",
+        organ: "心與小腸",
+        weakTip: "火偏低時較易提不起勁或手腳微涼，可適度曬溫和陽光與交流。"
+      },
+      earth: {
+        char: "土",
+        label: "土型",
+        typeName: "脾氣虛濕型",
+        color: "#d6a449",
+        bg: "#f8eed6",
+        traits: "穩重包容・愛照顧人・容易思慮過度",
+        body: "脹氣・食慾不穩・容易水腫",
+        organ: "脾胃",
+        weakTip: "土偏低時較易覺得底氣不足，建議定時定量進食溫熱食物。"
+      },
+      metal: {
+        char: "金",
+        label: "金型",
+        typeName: "肺氣虛弱型",
+        color: "#9a9690",
+        bg: "#ece9e4",
+        traits: "條理分明・要求高・容易悶著不說",
+        body: "鼻敏感・皮膚乾・便秘",
+        organ: "肺與大腸",
+        weakTip: "金偏低時較易界線感模糊，可從整理環境與深呼吸節奏開始。"
+      },
+      water: {
+        char: "水",
+        label: "水型",
+        typeName: "腎精不足型",
+        color: "#4b7ea8",
+        bg: "#e1eef7",
+        traits: "沉穩內斂・愛思考・容易擔憂",
+        body: "腰痠・夜尿・怕冷",
+        organ: "腎與膀胱",
+        weakTip: "水偏低時較易耗損過快，建議守住睡眠底線與下半身保暖。"
+      }
+    };
+
+    const questions = [
+      {
+        q: "下午三點想喝飲料提神時，你最常伸手拿哪一種？",
+        options: [
+          { t: "微酸清爽的果茶或氣泡飲，想讓腦袋醒一下。", e: "wood" },
+          { t: "冰美式、濃茶或含糖手搖，需要立刻被拉起來。", e: "fire" },
+          { t: "溫熱的豆漿、穀物飲或奶茶，想順便墊墊胃。", e: "earth" },
+          { t: "常溫水或淡淡的花草茶，不喜歡太甜太刺激。", e: "metal" },
+          { t: "黑糖薑茶、熱湯或完全不想喝冰的。", e: "water" }
+        ]
+      },
+      {
+        q: "坐在冷氣房或騎車吹到風時，你最先有感的變化是？",
+        options: [
+          { t: "後頸跟肩膀默默變硬，轉頭會覺得卡卡的。", e: "wood" },
+          { t: "嘴唇發乾、喉嚨有點燥，一直想喝水。", e: "fire" },
+          { t: "肚子容易涼涼的、有點脹氣，不想吃生冷。", e: "earth" },
+          { t: "鼻子先開始癢、打噴嚏，或皮膚乾到緊繃。", e: "metal" },
+          { t: "手腳或膝蓋很快變冰，回家只想躲進被窩。", e: "water" }
+        ]
+      },
+      {
+        q: "晚餐吃太飽或外食太油時，隔天最常出現什麼狀況？",
+        options: [
+          { t: "睡不好、容易早醒，醒來覺得胸口悶悶的。", e: "wood" },
+          { t: "冒痘、口氣重或睡覺一直作夢。", e: "fire" },
+          { t: "胃堵、打嗝、早上起來整個人超沉重。", e: "earth" },
+          { t: "排便不順或覺得皮膚變粗糙。", e: "metal" },
+          { t: "臉跟小腿水腫，鞋子變緊。", e: "water" }
+        ]
+      },
+      {
+        q: "連續久坐或趕工好幾天後，身體最抗議哪裡？",
+        options: [
+          { t: "眼睛乾澀痠痛、太陽穴脹，常忍不住嘆氣。", e: "wood" },
+          { t: "心跳偏快、坐立難安，明明累卻靜不下來。", e: "fire" },
+          { t: "吃完飯就想昏睡，注意力完全集中不了。", e: "earth" },
+          { t: "呼吸變淺、胸口緊，需要深呼吸才覺得有吸飽氣。", e: "metal" },
+          { t: "下背痠、尾椎卡，站起來要缓一下。", e: "water" }
+        ]
+      },
+      {
+        q: "換季或空氣品質差的時候，你最常備哪樣東西？",
+        options: [
+          { t: "薄荷棒、眼藥水或按摩滾輪。", e: "wood" },
+          { t: "潤喉糖、保溫瓶與退火涼茶。", e: "fire" },
+          { t: "胃藥、梅子或暖胃粥品清單。", e: "earth" },
+          { t: "口罩、生理食鹽水洗鼻器與護唇膏／乳液。", e: "metal" },
+          { t: "厚襪子、暖暖包或羊毛背心。", e: "water" }
+        ]
+      },
+      {
+        q: "週末早上自然醒之後，你最常怎麼安排前兩小時？",
+        options: [
+          { t: "馬上列待辦事項、出門走走或做伸展。", e: "wood" },
+          { t: "滑手機回訊息、約早午餐，不想一個人待著。", e: "fire" },
+          { t: "慢慢煮頓熱早餐、整理桌面，享受安穩節奏。", e: "earth" },
+          { t: "開窗通風、擦地板或斷捨離，先讓空間清爽。", e: "metal" },
+          { t: "賴床繼續補眠，能不出門就不出門。", e: "water" }
+        ]
+      },
+      {
+        q: "如果今天只能挑一種宵夜或解饞點心，你會選？",
+        options: [
+          { t: "滷味裡的蔬菜、海帶或酸辣湯。", e: "wood" },
+          { t: "鹽酥雞、辣味炸物或重口味烤串。", e: "fire" },
+          { t: "紅豆湯、芋圓、地瓜球或吐司。", e: "earth" },
+          { t: "堅果、烤地瓜或清淡御飯糰。", e: "metal" },
+          { t: "熱關東煮湯底或芝麻糊。", e: "water" }
+        ]
+      },
+      {
+        q: "睡前躺在床上時，最容易干擾你入睡的是？",
+        options: [
+          { t: "明天要開會或交件的流程一直在跑。", e: "wood" },
+          { t: "白天發生的對話或情緒還在重播，心很熱。", e: "fire" },
+          { t: "其實沒有在想什麼，但身體就是覺得悶脹。", e: "earth" },
+          { t: "房間太乾、有細微聲響或空氣不流通。", e: "metal" },
+          { t: "半夜容易想上廁所，或腳底冷到睡不沉。", e: "water" }
+        ]
+      },
+      {
+        q: "跟家人或同事意見不合、當下又不好發作時，你會？",
+        options: [
+          { t: "語氣變硬、講話變快，心裡很想直接拍板。", e: "wood" },
+          { t: "先用玩笑帶過，但事後會跟好友抱怨討拍。", e: "fire" },
+          { t: "先吞下來顧全大局，回家才覺得委屈想哭。", e: "earth" },
+          { t: "禮貌句點、拉開距離，懶得再多解釋。", e: "metal" },
+          { t: "已讀或放著冷處理，等自己完全抽離再說。", e: "water" }
+        ]
+      },
+      {
+        q: "最近如果去逛中藥行或看衛教貼文，你最會停下來看哪一類？",
+        options: [
+          { t: "疏肝解鬱、顧眼睛與肩頸放鬆。", e: "wood" },
+          { t: "降火氣、改善熬夜與睡不好。", e: "fire" },
+          { t: "健脾祛濕、消脹氣與三餐養胃。", e: "earth" },
+          { t: "潤肺止咳、過敏鼻與換季保濕。", e: "metal" },
+          { t: "補腎氣、改善手腳冰冷與腰痠。", e: "water" }
+        ]
+      }
+    ];
+
+    let current = 0;
+    let answers = new Array(questions.length).fill(null);
+    let lastResultText = "";
+    let lastShareBlob = null;
+    let lastShareUrl = "";
+    let logoReady = false;
+
+    function handleLogoLoaded() {
+      logoReady = true;
+      document.getElementById("logo-fallback").classList.add("hidden");
+    }
+    function handleLogoError() {
+      logoReady = false;
+      document.getElementById("clinic-logo-img").classList.add("hidden");
+      document.getElementById("logo-fallback").classList.remove("hidden");
+    }
+
+    function showScreen(id) {
+      ["screen-start", "screen-quiz", "screen-result"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function startQuiz() {
+      current = 0;
+      answers = new Array(questions.length).fill(null);
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = questions.length;
+      const pct = Math.round(((current + 1) / total) * 100);
+      document.getElementById("progress-text").textContent = `第 ${current + 1} / ${total} 題`;
+      document.getElementById("progress-pct").textContent = `${pct}%`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      document.getElementById("btn-prev").style.visibility = current === 0 ? "hidden" : "visible";
+
+      const q = questions[current];
+      document.getElementById("question-title").textContent = q.q;
+      const wrap = document.getElementById("options");
+      wrap.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt.t;
+        btn.onclick = () => {
+          answers[current] = opt.e;
+          if (current < total - 1) {
+            current++;
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function renderElementCard(key, roleTag) {
+      const el = elements[key];
+      return `
+        <div class="el-card" style="border-color:${el.color}66;">
+          <div class="el-seal" style="background:${el.color}">
+            <span class="char">${el.char}</span>
+            <span class="tag">${roleTag}</span>
+          </div>
+          <div>
+            <div class="el-meta-row">
+              <span class="el-chip" style="background:${el.bg}">${el.typeName}</span>
+            </div>
+            <p class="el-line"><strong>性格特徵：</strong>${el.traits}</p>
+            <p class="el-line"><strong>身體傾向：</strong>${el.body}</p>
+            <p class="el-line"><strong>對應臟腑：</strong>${el.organ}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function calculateScores() {
+      const scores = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+      answers.forEach(e => { if (e) scores[e]++; });
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const [primaryKey, primaryScore] = sorted[0];
+      const [secondaryKey, secondaryScore] = sorted[1];
+      const [weakKey] = sorted[sorted.length - 1];
+      const isMixed = secondaryScore > 0 && (primaryScore - secondaryScore <= 1);
+      return { scores, sorted, primaryKey, secondaryKey, weakKey, isMixed };
+    }
+
+    async function showResult() {
+      const { scores, primaryKey, secondaryKey, weakKey, isMixed } = calculateScores();
+      const p = elements[primaryKey];
+      const s = elements[secondaryKey];
+      const w = elements[weakKey];
+
+      const modeText = isMixed ? "混合型結果" : "主導型結果";
+      const titleText = isMixed ? `${p.label}・${s.label}` : `${p.label}（${p.typeName}）`;
+      const subText = isMixed
+        ? `主導 ${p.typeName} × 次顯 ${s.typeName}`
+        : `對應臟腑：${p.organ}`;
+
+      document.getElementById("result-mode-badge").textContent = modeText;
+      document.getElementById("result-title").textContent = titleText;
+      document.getElementById("result-sub").textContent = subText;
+
+      const cardsEl = document.getElementById("element-cards");
+      cardsEl.innerHTML = isMixed
+        ? renderElementCard(primaryKey, "主五行") + renderElementCard(secondaryKey, "副五行")
+        : renderElementCard(primaryKey, "主五行");
+
+      const barsEl = document.getElementById("result-bars");
+      barsEl.innerHTML = "";
+      ["wood", "fire", "earth", "metal", "water"].forEach(k => {
+        const el = elements[k];
+        const pct = Math.round((scores[k] / questions.length) * 100);
+        barsEl.innerHTML += `
+          <div class="bar-row">
+            <strong>${el.label}</strong>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${el.color}"></div></div>
+            <span style="text-align:right;color:var(--ink-muted)">${pct}%</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("weak-box").innerHTML =
+        `<strong>體質提醒（${w.label}比例最低）：</strong>${w.weakTip}`;
+
+      lastResultText = `沐澄中醫診所 五行人格測試結果：${titleText}（${subText}）`;
+      showScreen("screen-result");
+      await refreshSharePreview({ scores, primaryKey, secondaryKey, weakKey, isMixed, titleText, subText });
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = [...text];
+      let line = "";
+      let curY = y;
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = ch;
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, curY);
+    }
+
+    function drawSeal(ctx, cx, cy, radius, color, char, subTag) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#fffdf8";
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `900 ${Math.round(radius * 0.95)}px 'Noto Serif TC', sans-serif`;
+      ctx.fillText(char, cx, subTag ? cy - 10 : cy + 2);
+      if (subTag) {
+        ctx.font = `700 ${Math.round(radius * 0.32)}px 'Noto Sans TC', sans-serif`;
+        ctx.fillText(subTag, cx, cy + radius * 0.52);
+      }
+      ctx.restore();
+    }
+
+    async function refreshSharePreview(data) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      bg.addColorStop(0, "#fbf7ee");
+      bg.addColorStop(0.55, "#f7f1e3");
+      bg.addColorStop(1, "#efe3cb");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#d6b67d";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(44, 44, canvas.width - 88, canvas.height - 88);
+
+      // 頂部 Logo（同源可繪製；file:// 遭 taint 時自動退回文字）
+      let drewLogo = false;
+      const logoEl = document.getElementById("clinic-logo-img");
+      if (logoReady && logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+        try {
+          const maxW = 540;
+          const maxH = 140;
+          const scale = Math.min(maxW / logoEl.naturalWidth, maxH / logoEl.naturalHeight);
+          const w = logoEl.naturalWidth * scale;
+          const h = logoEl.naturalHeight * scale;
+          ctx.drawImage(logoEl, (canvas.width - w) / 2, 108, w, h);
+          drewLogo = true;
+        } catch (_) {
+          drewLogo = false;
+        }
+      }
+      if (!drewLogo) {
+        ctx.fillStyle = "#5c3317";
+        ctx.textAlign = "center";
+        ctx.font = "900 46px 'Noto Serif TC', sans-serif";
+        ctx.fillText("沐澄中醫診所", 540, 165);
+        ctx.fillStyle = "#7c6857";
+        ctx.font = "24px 'Noto Sans TC', sans-serif";
+        ctx.fillText("MuCheng Chinese Medicine Clinic", 540, 210);
+      }
+
+      // 結果標題
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5c3317";
+      ctx.font = "900 76px 'Noto Serif TC', sans-serif";
+      ctx.fillText(data.titleText, 540, 360);
+
+      ctx.fillStyle = "#7c6857";
+      ctx.font = "32px 'Noto Sans TC', sans-serif";
+      ctx.fillText(data.subText, 540, 422);
+
+      // 主／副五行徽章
+      const p = elements[data.primaryKey];
+      const s = elements[data.secondaryKey];
+      if (data.isMixed) {
+        drawSeal(ctx, 390, 560, 82, p.color, p.char, "主五行");
+        drawSeal(ctx, 690, 560, 82, s.color, s.char, "副五行");
+      } else {
+        drawSeal(ctx, 540, 560, 90, p.color, p.char, "主五行");
+      }
+
+      // 五維比例條
+      let y = 735;
+      ["wood", "fire", "earth", "metal", "water"].forEach(k => {
+        const el = elements[k];
+        const pct = Math.round((data.scores[k] / questions.length) * 100);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#5c3317";
+        ctx.font = "bold 32px 'Noto Sans TC', sans-serif";
+        ctx.fillText(el.label, 120, y + 26);
+
+        ctx.fillStyle = "#e6dac4";
+        ctx.fillRect(235, y, 605, 34);
+        ctx.fillStyle = el.color;
+        ctx.fillRect(235, y, (605 * pct) / 100, 34);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#7c6857";
+        ctx.fillText(`${pct}%`, 960, y + 26);
+        y += 76;
+      });
+
+      // 衛教提醒框
+      const weakEl = elements[data.weakKey];
+      ctx.fillStyle = "#fffdf8";
+      ctx.fillRect(105, 1185, 870, 290);
+      ctx.strokeStyle = "#d6b67d";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(105, 1185, 870, 290);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5c3317";
+      ctx.font = "bold 34px 'Noto Sans TC', sans-serif";
+      ctx.fillText(`體質提醒（${weakEl.label}比例最低）`, 540, 1255);
+
+      ctx.fillStyle = "#4a3a2d";
+      ctx.font = "30px 'Noto Sans TC', sans-serif";
+      wrapCanvasText(ctx, weakEl.weakTip, 540, 1322, 780, 48);
+
+      // 底部資訊
+      ctx.fillStyle = "#5c3317";
+      ctx.font = "bold 30px 'Noto Sans TC', sans-serif";
+      ctx.fillText("IG @mucheng.cmc｜LINE 預約門診", 540, 1690);
+
+      ctx.fillStyle = "#7c6857";
+      ctx.font = "26px 'Noto Sans TC', sans-serif";
+      ctx.fillText("僅為中醫文化衛教分享，實際體質請由醫師評估。", 540, 1765);
+
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob) return;
+        if (lastShareUrl) URL.revokeObjectURL(lastShareUrl);
+        lastShareBlob = blob;
+        lastShareUrl = URL.createObjectURL(blob);
+        document.getElementById("share-preview-img").src = lastShareUrl;
+      } catch (_) {
+        // 若瀏覽器阻擋匯出則保留空白預覽，不中斷流程
+      }
+    }
+
+    function downloadShareCard() {
+      if (!lastShareBlob || !lastShareUrl) {
+        alert("目前無法產生圖卡檔案，請改用截圖或長按預覽圖儲存。");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = lastShareUrl;
+      a.download = "mucheng-wuxing-result.png";
+      a.click();
+    }
+
+    async function shareCardNative() {
+      if (!lastShareBlob) {
+        alert("目前無法分享圖卡，請改用截圖或長按預覽圖儲存。");
+        return;
+      }
+      const file = new File([lastShareBlob], "mucheng-wuxing-result.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "沐澄中醫診所 五行人格測試",
+            text: lastResultText
+          });
+          return;
+        } catch (_) {
+          // 使用者取消則改走下載
+        }
+      }
+      downloadShareCard();
+    }
+
+    function restartQuiz() { startQuiz(); }
+
+    function copyResult() {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(lastResultText).then(() => {
+        alert("已複製測驗結果！");
+      });
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overview-grid");
+      grid.innerHTML = "";
+      Object.values(elements).forEach(el => {
+        grid.innerHTML += `
+          <div class="ov-card" style="border-color:${el.color}88;">
+            <div class="el-seal" style="background:${el.color};width:60px;height:60px;margin-bottom:10px;">
+              <span class="char" style="font-size:24px;">${el.char}</span>
+            </div>
+            <div style="font-weight:800;color:var(--ink-brown);margin-bottom:6px;">${el.traits}</div>
+            <div class="el-chip" style="background:${el.bg}">${el.typeName}</div>
+          </div>
+        `;
+      });
+      document.getElementById("overview-modal").classList.add("open");
+    }
+
+    function closeOverview(e) {
+      if (!e || e.target.id === "overview-modal") {
+        document.getElementById("overview-modal").classList.remove("open");
+      }
+    }
+  </script>
+</body>
+</html>
